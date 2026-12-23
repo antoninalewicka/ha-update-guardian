@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "schedule": ["before 6am on monday"],
+  "packageRules": [
+    {
+      "groupName": "github-actions",
+      "matchManagers": ["github-actions"]
+    },
+    {
+      "groupName": "python-dev-dependencies",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["optional-dependencies"],
+      "matchUpdateTypes": ["minor", "patch"]
+    }
+  ]
+}
