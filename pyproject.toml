@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ha-update-guardian"
+version = "0.1.0"
+description = "Approval-gated, LLM-reviewed updates for Home Assistant and Matter/Thread smart homes"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Antonina Lewicka" },
+]
+dependencies = [
+  "aiohttp>=3.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pre-commit>=4.0.0",
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+  "ruff>=0.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/antoninalewicka/ha-update-guardian"
+Repository = "https://github.com/antoninalewicka/ha-update-guardian"
+Issues = "https://github.com/antoninalewicka/ha-update-guardian/issues"
+
+[tool.setuptools.packages.find]
+include = ["custom_components*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["custom_components", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
