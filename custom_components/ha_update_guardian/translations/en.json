@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure HA Update Guardian",
+        "description": "Set up Mistral API access and update review guardrails.",
+        "data": {
+          "mistral_api_key": "Mistral API key",
+          "mistral_model": "Mistral model",
+          "notify_service": "Notification service (e.g. notify.mobile_app_phone)",
+          "auto_backup_critical": "Automatically create backup before critical updates"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "API key cannot be empty.",
+      "invalid_model": "Selected Mistral model is not supported.",
+      "invalid_notify_service": "Notification service must start with 'notify.' and contain no spaces."
+    },
+    "abort": {
+      "already_configured": "HA Update Guardian is already configured."
+    }
+  }
+}
