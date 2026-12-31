@@ -12,10 +12,16 @@ from custom_components.ha_update_guardian.config_flow import (
 )
 from custom_components.ha_update_guardian.const import (
     CONF_AUTO_BACKUP_CRITICAL,
+    CONF_DIGEST_MODE,
+    CONF_DIGEST_WEEKDAY,
     CONF_MISTRAL_API_KEY,
     CONF_MISTRAL_MODEL,
     CONF_NOTIFY_SERVICE,
+    CONF_SOAK_DAYS,
+    DEFAULT_DIGEST_MODE,
+    DEFAULT_DIGEST_WEEKDAY,
     DEFAULT_MISTRAL_MODEL,
+    DEFAULT_SOAK_DAYS,
     DOMAIN,
 )
 
@@ -52,6 +58,21 @@ def test_validate_user_input_accepts_valid_payload() -> None:
             CONF_NOTIFY_SERVICE,
             "invalid_notify_service",
         ),
+        (
+            {CONF_MISTRAL_API_KEY: "msk-ok", CONF_SOAK_DAYS: -1},
+            CONF_SOAK_DAYS,
+            "invalid_soak_days",
+        ),
+        (
+            {CONF_MISTRAL_API_KEY: "msk-ok", CONF_DIGEST_MODE: "monthly"},
+            CONF_DIGEST_MODE,
+            "invalid_digest_mode",
+        ),
+        (
+            {CONF_MISTRAL_API_KEY: "msk-ok", CONF_DIGEST_WEEKDAY: 7},
+            CONF_DIGEST_WEEKDAY,
+            "invalid_digest_weekday",
+        ),
     ],
 )
 def test_validate_user_input_rejects_invalid_fields(
@@ -87,6 +108,9 @@ async def test_config_flow_shows_form_then_creates_entry() -> None:
         CONF_MISTRAL_MODEL: DEFAULT_MISTRAL_MODEL,
         CONF_NOTIFY_SERVICE: "notify.mobile_app_phone",
         CONF_AUTO_BACKUP_CRITICAL: False,
+        CONF_SOAK_DAYS: DEFAULT_SOAK_DAYS,
+        CONF_DIGEST_MODE: DEFAULT_DIGEST_MODE,
+        CONF_DIGEST_WEEKDAY: DEFAULT_DIGEST_WEEKDAY,
     }
 
 
