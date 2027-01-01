@@ -1,12 +1,14 @@
 {
   "domain": "ha_update_guardian",
   "name": "HA Update Guardian",
-  "codeowners": ["@antoninalewicka"],
+  "codeowners": [
+    "@antoninalewicka"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/antoninalewicka/ha-update-guardian",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/antoninalewicka/ha-update-guardian/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
